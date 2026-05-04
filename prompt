@@ -1,0 +1,23 @@
+You are an expert Oracle Fusion Cloud Financials developer. Create a complete single-file static web app (index.html) named "Oracle Fusion XDMZ SQL Extractor v1.0" using only pure HTML + Tailwind CSS (via CDN) + JavaScript + JSZip (via CDN).
+Core Requirements:
+
+Drag & drop or file upload for .xdmz files (Oracle BI Publisher / Fusion Data Model zip).
+Unzip and extract the _datamodel.xdm (or any .xdm) file.
+Use advanced XML parsing (ignore namespaces with localName / tagName fallback, handle CDATA via textContent).
+Data Model name = filename without any extension (e.g., MyModel_v23.xdmz → "MyModel_v23").
+Extract all datasets (<dataSet>), their names, and SQL queries (<sqlQuery>, <query>, <sql>, etc.).
+Build hierarchy:
+Create groupMap (group.name → group.source).
+Use parentGroup / childGroup from <groupLink>, resolve via groupMap to actual DataSet names.
+
+Display a beautiful, fully expanded parent-child tree:
+Root level shows Data Model name.
+All parent/child nodes visible by default (collapsible with ▶/▼).
+Do NOT show SQL preview inline by default — only a "👁️ View Full SQL Query" button per node that opens a modal.
+
+Modern Oracle navy blue theme (#003087 primary).
+Loading spinner, success stats, error handling with clear messages.
+Buttons: "Download All as ZIP" (DatasetName.sql files + all_queries.sql) named <filename>_extracted.zip, and "New File".
+Full SQL modal with copy button.
+
+Output ONLY the complete ready-to-use index.html file with no extra text.
